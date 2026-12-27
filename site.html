@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Alivic Financial Investments</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#f6f2ea; --ink:#1c2230; --ink-soft:#4a5064; --line:#ddd3c1;
+    --panel:#fffdf8; --accent:#9c7a3c; --accent-ink:#5c461f; --accent-soft:#efe4cd;
+    --risk-bg:#f2e9e2; --risk-line:#d9c6ad;
+    color-scheme: light;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --paper:#15171c; --ink:#ece7db; --ink-soft:#a9a79c; --line:#33363f;
+      --panel:#1c1f26; --accent:#cfa75c; --accent-ink:#f0d9a6; --accent-soft:#2b271b;
+      --risk-bg:#241f17; --risk-line:#3c331f;
+      color-scheme: dark;
+    }
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0}
+  body{background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.55}
+  h1,h2{font-family:'Fraunces',Georgia,serif; font-weight:600; letter-spacing:-0.01em; margin:0}
+  .mono, .fig{font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums}
+  a{color:var(--accent-ink)}
+  .wrap{max-width:760px; margin:0 auto; padding:0 16px}
+  header.hero{background:var(--panel); border-bottom:1px solid var(--line)}
+  .hero .wrap{padding:3rem 16px 2.5rem}
+  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); display:flex; align-items:center; gap:.6rem; margin-bottom:1.1rem}
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
+  h1{font-size:clamp(2rem,5vw,2.9rem); line-height:1.08}
+  .hero p.lede{font-size:1.08rem; color:var(--ink-soft); max-width:46ch; margin-top:1rem}
+  .private-tag{display:inline-flex; gap:.5rem; align-items:center; margin-top:1.6rem; padding:.5rem .9rem; border:1px solid var(--line); border-radius:3px; font-size:.82rem; color:var(--ink-soft); background:var(--paper)}
+  .private-tag b{color:var(--ink); font-weight:600}
+  section{padding:2.6rem 0; border-bottom:1px solid var(--line)}
+  section:last-of-type{border-bottom:none}
+  .kicker{font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:.7rem}
+  h2{font-size:1.5rem; margin-bottom:1rem}
+  p{margin:.8rem 0}
+  .lead{font-size:1.05rem; color:var(--ink-soft)}
+  .status-warn{background:var(--risk-bg); border:1px solid var(--risk-line); color:var(--ink-soft); font-size:.85rem; padding:.6rem 1rem; text-align:center}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:1.4rem}
+  .stat{background:var(--panel); padding:1.1rem 1.2rem}
+  .stat .fig{font-size:1.4rem; color:var(--accent-ink); display:block}
+  .stat .lbl{font-size:.76rem; color:var(--ink-soft); margin-top:.25rem}
+  .asof{margin-top:1rem; font-size:.82rem; color:var(--ink-soft)}
+  .block-title{font-family:'IBM Plex Mono',monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin:1.6rem 0 .4rem}
+  table{width:100%; border-collapse:collapse; margin-top:1rem; font-size:.95rem}
+  table th, table td{text-align:left; padding:.65rem .5rem; border-bottom:1px solid var(--line); vertical-align:top}
+  table th{font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:500}
+  table td.fig{color:var(--accent-ink)}
+  ol.steps{list-style:none; margin:1.2rem 0 0; padding:0; display:grid; gap:1.1rem}
+  ol.steps li{display:grid; grid-template-columns:2.1rem 1fr; gap:.9rem; align-items:start}
+  ol.steps .n{font-family:'IBM Plex Mono',monospace; font-size:.85rem; color:var(--accent-ink); border:1px solid var(--line); border-radius:50%; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center; background:var(--panel)}
+  ol.steps .t{font-weight:600}
+  ol.steps .d{color:var(--ink-soft); font-size:.95rem; margin-top:.15rem}
+  .notices{background:var(--risk-bg); border:1px solid var(--risk-line); border-radius:4px; padding:1.3rem 1.4rem; margin-top:1rem}
+  .notices ul{margin:0; padding-left:1.1rem}
+  .notices li{margin:.55rem 0; color:var(--ink-soft); font-size:.92rem}
+  .notices li b{color:var(--ink)}
+  .contact{display:flex; flex-wrap:wrap; gap:.9rem 1.6rem; align-items:center; margin-top:1.3rem}
+  .contact-item{display:flex; flex-direction:column; gap:.2rem}
+  .contact-item .l{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace}
+  .contact-item .v{font-size:1.02rem}
+  footer{padding:2rem 0 3rem; color:var(--ink-soft); font-size:.82rem}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem}
+</style>
+</head>
+<body>
+
+{{STATUS_BANNER}}
+
+<header class="hero">
+  <div class="wrap">
+    <div class="eyebrow">Private investor information</div>
+    <h1>Alivic Financial Investments</h1>
+    <p class="lede">A Nairobi-based trading company pooling capital into managed gold accounts, with a share of the profit paid to every investor.</p>
+    <div class="private-tag">
+      <span>&#128274;</span>
+      <span>Shared only with <b>people personally invited</b> &mdash; not a public offer.</span>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section id="live">
+    <div class="kicker">01 &middot; Current totals</div>
+    <h2>Where the fund stands today</h2>
+    <p class="lead">Aggregate figures only &mdash; no investor names, logins or individual balances are shown here.</p>
+
+    <div class="block-title">Demo accounts (simulated &mdash; not real money)</div>
+    <div class="stats">
+      <div class="stat"><span class="fig">{{DEMO_BALANCE}}</span><span class="lbl">Total balance</span></div>
+      <div class="stat"><span class="fig">{{DEMO_RETURN}}</span><span class="lbl">Cumulative return</span></div>
+      <div class="stat"><span class="fig">{{DEMO_DD}}</span><span class="lbl">Max drawdown</span></div>
+      <div class="stat"><span class="fig">{{DEMO_ACCOUNTS}}</span><span class="lbl">Accounts</span></div>
+    </div>
+
+    <div style="{{LIVE_BLOCK_STYLE}}">
+      <div class="block-title">Live accounts (real money)</div>
+      <div class="stats">
+        <div class="stat"><span class="fig">{{LIVE_BALANCE}}</span><span class="lbl">Total balance</span></div>
+        <div class="stat"><span class="fig">{{LIVE_RETURN}}</span><span class="lbl">Cumulative return</span></div>
+        <div class="stat"><span class="fig">{{LIVE_DD}}</span><span class="lbl">Max drawdown</span></div>
+        <div class="stat"><span class="fig">{{LIVE_ACCOUNTS}}</span><span class="lbl">Accounts</span></div>
+      </div>
+    </div>
+
+    <div class="asof">As of {{AS_OF}}. Refreshed automatically from the live trading sheet.</div>
+  </section>
+
+  <section id="about">
+    <div class="kicker">02 &middot; What Alivic is</div>
+    <h2>Trading managed in-house, reported in the open</h2>
+    <p class="lead">Alivic runs the trading, carries the operational work, and gives every investor a private dashboard to watch their own capital, daily results, and payout history.</p>
+    <p>Gold (XAUUSD) is traded using automated strategies developed and refined internally &mdash; a zone-recovery system for ranging conditions, and a weekend-gap / news straddle for scheduled volatility &mdash; across Pepperstone, Exness and an FTMO evaluation account.</p>
+  </section>
+
+  <section id="terms">
+    <div class="kicker">03 &middot; Terms</div>
+    <h2>How the profit is shared</h2>
+    <table>
+      <tr><th>Profit split</th><td class="fig">60% investors &middot; 40% company</td></tr>
+      <tr><th>Payout frequency</th><td class="fig">Quarterly</td></tr>
+      <tr><th>Retained profit</th><td>Investors may reinvest some or all of their share to compound capital, instead of taking cash.</td></tr>
+      <tr><th>Minimum contribution</th><td class="fig">USD 10,000</td></tr>
+      <tr><th>Capital protection</th><td>Not guaranteed. Trading carries risk of loss &mdash; see notices below.</td></tr>
+    </table>
+  </section>
+
+  <section id="join">
+    <div class="kicker">04 &middot; How to join</div>
+    <h2>Four steps, nothing moves without a signature</h2>
+    <ol class="steps">
+      <li><span class="n">1</span><div><div class="t">Review the agreement</div><div class="d">A written contract sets out every term above, signed before any capital moves.</div></div></li>
+      <li><span class="n">2</span><div><div class="t">Receive dashboard access</div><div class="d">A private view of your own capital, daily results, and payout history.</div></div></li>
+      <li><span class="n">3</span><div><div class="t">Contribute capital</div><div class="d">By bank transfer or M-Pesa, recorded against your name on the day it lands.</div></div></li>
+      <li><span class="n">4</span><div><div class="t">Track and get paid</div><div class="d">Watch your position any time; receive a statement and payout every quarter, or choose to reinvest.</div></div></li>
+    </ol>
+  </section>
+
+  <section id="notices">
+    <div class="kicker">05 &middot; Important notices</div>
+    <h2>Read before you decide</h2>
+    <div class="notices">
+      <ul>
+        <li><b>Demo vs live.</b> Figures from accounts still on demo are simulated and are not real money until an account is funded live.</li>
+        <li><b>Risk.</b> Trading gold carries risk of loss. Past results, demo or live, do not guarantee future performance.</li>
+        <li><b>Not a public offer.</b> This page is shared only with people the company knows directly and is not a solicitation to the general public.</li>
+        <li><b>Regulatory status.</b> Alivic is not currently licensed by Kenya's Capital Markets Authority as a fund manager. The company is reviewing, with legal advice, whether and when that licensing is required as it grows.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="kicker">06 &middot; Contact</div>
+    <h2>Talk to Victor before deciding anything</h2>
+    <p class="lead">Every figure on this page can be walked through on a call, against the live dashboard.</p>
+    <div class="contact">
+      <div class="contact-item"><span class="l">Phone / WhatsApp</span><span class="v">+254 705 435 567</span></div>
+      <div class="contact-item"><span class="l">Email</span><span class="v">victoraludah@gmail.com</span></div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Alivic Financial Investments &middot; Nairobi, Kenya</span>
+    <span>Private &amp; confidential</span>
+  </div>
+</footer>
+</body>
+</html>
