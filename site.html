@@ -4,74 +4,77 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
+<meta name="claude:viewport-fit-sides" content="cover">
 <title>Alivic Financial Investments</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
 <style>
   :root{
-    --paper:#f6f2ea; --ink:#1c2230; --ink-soft:#4a5064; --line:#ddd3c1;
-    --panel:#fffdf8; --accent:#9c7a3c; --accent-ink:#5c461f; --accent-soft:#efe4cd;
-    --risk-bg:#f2e9e2; --risk-line:#d9c6ad;
+    --bg:#f4f7f7; --panel:#ffffff; --ink:#14292e; --muted:#5b7076; --line:#d5e0e2;
+    --teal:#0b6b78; --teal-soft:#dcedef; --gold:#b9811a; --red:#b3261e; --green:#1f7a45; --amber:#a86a00;
+    --font-d:"Space Grotesk",system-ui,sans-serif; --font-b:Inter,system-ui,sans-serif;
     color-scheme: light;
   }
-  @media (prefers-color-scheme: dark){
-    :root{
-      --paper:#15171c; --ink:#ece7db; --ink-soft:#a9a79c; --line:#33363f;
-      --panel:#1c1f26; --accent:#cfa75c; --accent-ink:#f0d9a6; --accent-soft:#2b271b;
-      --risk-bg:#241f17; --risk-line:#3c331f;
-      color-scheme: dark;
-    }
-  }
+  @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+    --bg:#0d1a1d; --panel:#142529; --ink:#e4efef; --muted:#93aaae; --line:#274046;
+    --teal:#4fc1cf; --teal-soft:#183c42; --gold:#e0a840; --red:#ff8a80; --green:#6fd09a; --amber:#f0b85a; color-scheme:dark}}
+  :root[data-theme="dark"]{
+    --bg:#0d1a1d; --panel:#142529; --ink:#e4efef; --muted:#93aaae; --line:#274046;
+    --teal:#4fc1cf; --teal-soft:#183c42; --gold:#e0a840; --red:#ff8a80; --green:#6fd09a; --amber:#f0b85a; color-scheme:dark}
   *{box-sizing:border-box}
   html,body{margin:0}
-  body{background:var(--paper); color:var(--ink); font-family:'Inter',system-ui,sans-serif; line-height:1.55}
-  h1,h2{font-family:'Fraunces',Georgia,serif; font-weight:600; letter-spacing:-0.01em; margin:0}
-  .mono, .fig{font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums}
-  a{color:var(--accent-ink)}
-  .wrap{max-width:760px; margin:0 auto; padding:0 16px}
+  body{background:var(--bg); color:var(--ink); font-family:var(--font-b); line-height:1.55;
+    padding-left:max(0px,env(safe-area-inset-left,0px)); padding-right:max(0px,env(safe-area-inset-right,0px))}
+  a{color:var(--teal)}
+  .wrap{max-width:860px; margin:0 auto; padding:0 16px}
   header.hero{background:var(--panel); border-bottom:1px solid var(--line)}
-  .hero .wrap{padding:3rem 16px 2.5rem}
-  .eyebrow{font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; color:var(--accent-ink); display:flex; align-items:center; gap:.6rem; margin-bottom:1.1rem}
-  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent)}
-  h1{font-size:clamp(2rem,5vw,2.9rem); line-height:1.08}
-  .hero p.lede{font-size:1.08rem; color:var(--ink-soft); max-width:46ch; margin-top:1rem}
-  .private-tag{display:inline-flex; gap:.5rem; align-items:center; margin-top:1.6rem; padding:.5rem .9rem; border:1px solid var(--line); border-radius:3px; font-size:.82rem; color:var(--ink-soft); background:var(--paper)}
-  .private-tag b{color:var(--ink); font-weight:600}
-  section{padding:2.6rem 0; border-bottom:1px solid var(--line)}
-  section:last-of-type{border-bottom:none}
-  .kicker{font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-soft); margin-bottom:.7rem}
-  h2{font-size:1.5rem; margin-bottom:1rem}
-  p{margin:.8rem 0}
-  .lead{font-size:1.05rem; color:var(--ink-soft)}
-  .status-warn{background:var(--risk-bg); border:1px solid var(--risk-line); color:var(--ink-soft); font-size:.85rem; padding:.6rem 1rem; text-align:center}
-  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:1px; background:var(--line); border:1px solid var(--line); margin-top:1.4rem}
-  .stat{background:var(--panel); padding:1.1rem 1.2rem}
-  .stat .fig{font-size:1.4rem; color:var(--accent-ink); display:block}
-  .stat .lbl{font-size:.76rem; color:var(--ink-soft); margin-top:.25rem}
-  .asof{margin-top:1rem; font-size:.82rem; color:var(--ink-soft)}
-  .block-title{font-family:'IBM Plex Mono',monospace; font-size:.78rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); margin:1.6rem 0 .4rem}
-  table{width:100%; border-collapse:collapse; margin-top:1rem; font-size:.95rem}
-  table th, table td{text-align:left; padding:.65rem .5rem; border-bottom:1px solid var(--line); vertical-align:top}
-  table th{font-family:'IBM Plex Mono',monospace; font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--ink-soft); font-weight:500}
-  table td.fig{color:var(--accent-ink)}
-  ol.steps{list-style:none; margin:1.2rem 0 0; padding:0; display:grid; gap:1.1rem}
+  .hero .wrap{padding:2.2rem 16px 2rem}
+  .brand{display:flex; align-items:center; gap:12px; margin-bottom:1.4rem}
+  .brand .logo-chip{background:#fff; border-radius:9px; padding:5px; display:flex; align-items:center; justify-content:center; flex:none; box-shadow:0 0 0 1px var(--line)}
+  .brand img{width:34px; height:34px; display:block}
+  .brand .logo-fallback{width:40px; height:44px; flex:none; border-radius:8px; background:linear-gradient(135deg,var(--teal),var(--gold)); display:flex; align-items:center; justify-content:center; color:#fff; font-family:var(--font-d); font-weight:700; font-size:1.1rem}
+  .brand small{display:block; font:600 .72rem var(--font-b); color:var(--muted); letter-spacing:.08em; text-transform:uppercase}
+  .brand h1{font-family:var(--font-d); font-size:1.5rem; margin:2px 0 0}
+  .eyebrow{font-size:.75rem; letter-spacing:.08em; text-transform:uppercase; color:var(--teal); font-weight:600; display:flex; align-items:center; gap:.5rem; margin-bottom:.8rem}
+  h1.lead-title{font-family:var(--font-d); font-size:clamp(1.7rem,4.5vw,2.3rem); line-height:1.15; margin:0}
+  .hero p.lede{font-size:1.05rem; color:var(--muted); max-width:50ch; margin-top:.9rem}
+  .pill-note{display:inline-flex; gap:.5rem; align-items:center; margin-top:1.3rem; padding:.45rem .85rem; border-radius:99px; font-size:.78rem; color:var(--teal); background:var(--teal-soft); font-weight:600}
+  main{padding:1.6rem 0 2.4rem}
+  section{margin:1.1rem 0}
+  .panel{background:var(--panel); border:1px solid var(--line); border-radius:10px; padding:20px 22px}
+  .kicker{font-size:.72rem; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); font-weight:600; margin-bottom:.5rem}
+  h2{font-family:var(--font-d); font-size:1.2rem; margin:0 0 .7rem}
+  p{margin:.7rem 0}
+  .lead{color:var(--muted)}
+  .status-warn{background:color-mix(in srgb,var(--amber) 16%,transparent); border:1px solid var(--line); color:var(--ink); font-size:.85rem; padding:.6rem 1rem; text-align:center}
+  .stats{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:12px; margin-top:1rem}
+  .stat{background:var(--bg); border:1px solid var(--line); border-radius:8px; padding:.9rem 1rem}
+  .stat .kpi{font-family:var(--font-d); font-size:1.4rem; font-weight:700; color:var(--teal); font-variant-numeric:tabular-nums; display:block}
+  .stat .lab{font-size:.72rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); margin-top:.2rem}
+  .asof{margin-top:1rem; font-size:.8rem; color:var(--muted)}
+  .block-title{font-size:.78rem; letter-spacing:.04em; text-transform:uppercase; color:var(--muted); font-weight:600; margin:1.3rem 0 0}
+  table{width:100%; border-collapse:collapse; margin-top:.8rem; font-size:.92rem}
+  table th, table td{text-align:left; padding:.6rem .5rem; border-bottom:1px solid var(--line); vertical-align:top}
+  table th{font-size:.7rem; letter-spacing:.05em; text-transform:uppercase; color:var(--muted); font-weight:600; white-space:nowrap}
+  table td.fig{color:var(--teal); font-weight:600}
+  ol.steps{list-style:none; margin:1.1rem 0 0; padding:0; display:grid; gap:1rem}
   ol.steps li{display:grid; grid-template-columns:2.1rem 1fr; gap:.9rem; align-items:start}
-  ol.steps .n{font-family:'IBM Plex Mono',monospace; font-size:.85rem; color:var(--accent-ink); border:1px solid var(--line); border-radius:50%; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center; background:var(--panel)}
+  ol.steps .n{font-family:var(--font-d); font-weight:700; font-size:.95rem; color:#fff; border-radius:50%; width:2.1rem; height:2.1rem; display:flex; align-items:center; justify-content:center; background:var(--teal)}
   ol.steps .t{font-weight:600}
-  ol.steps .d{color:var(--ink-soft); font-size:.95rem; margin-top:.15rem}
-  .notices{background:var(--risk-bg); border:1px solid var(--risk-line); border-radius:4px; padding:1.3rem 1.4rem; margin-top:1rem}
-  .notices ul{margin:0; padding-left:1.1rem}
-  .notices li{margin:.55rem 0; color:var(--ink-soft); font-size:.92rem}
-  .notices li b{color:var(--ink)}
-  .contact{display:flex; flex-wrap:wrap; gap:.9rem 1.6rem; align-items:center; margin-top:1.3rem}
+  ol.steps .d{color:var(--muted); font-size:.92rem; margin-top:.15rem}
+  .notice{border:1px solid var(--line); border-left:4px solid var(--gold); padding:14px 16px; border-radius:6px; background:var(--bg); margin-top:.8rem}
+  .notice ul{margin:0; padding-left:1.1rem}
+  .notice li{margin:.5rem 0; color:var(--muted); font-size:.9rem}
+  .notice li b{color:var(--ink)}
+  .contact{display:flex; flex-wrap:wrap; gap:.9rem 1.6rem; align-items:center; margin-top:1.1rem}
   .contact-item{display:flex; flex-direction:column; gap:.2rem}
-  .contact-item .l{font-size:.72rem; letter-spacing:.1em; text-transform:uppercase; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace}
-  .contact-item .v{font-size:1.02rem}
-  .signup-btn{display:inline-flex; align-items:center; gap:.5rem; background:var(--accent); color:#fff; font-weight:600; text-decoration:none; padding:.75rem 1.3rem; border-radius:3px; font-size:.95rem}
-  .signup-btn:hover{opacity:.9}
-  footer{padding:2rem 0 3rem; color:var(--ink-soft); font-size:.82rem}
-  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem}
+  .contact-item .l{font-size:.7rem; letter-spacing:.06em; text-transform:uppercase; color:var(--muted)}
+  .contact-item .v{font-size:1rem; font-weight:600}
+  .btn{display:inline-flex; align-items:center; gap:.5rem; font:700 .9rem var(--font-b); padding:.7rem 1.2rem; border-radius:8px; border:1px solid var(--teal); background:var(--teal); color:#fff; text-decoration:none}
+  .btn:hover{opacity:.92}
+  footer{padding:1.6rem 0 2.6rem; color:var(--muted); font-size:.8rem}
+  footer .wrap{display:flex; justify-content:space-between; flex-wrap:wrap; gap:.5rem}
 </style>
 </head>
 <body>
@@ -80,12 +83,14 @@
 
 <header class="hero">
   <div class="wrap">
-    <div class="eyebrow">Private investor information</div>
-    <h1>Alivic Financial Investments</h1>
-    <p class="lede">A Nairobi-based trading company pooling capital into managed gold accounts, with a share of the profit paid to every investor &mdash; and 80% of the company's own share directed toward realising Alindura Emergency Hospitals.</p>
-    <div class="private-tag">
+    <div class="brand">
+<span class="logo-chip"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAKgAAACoCAYAAAB0S6W0AAAWfmNhQlgAABZ+anVtYgAAAB5qdW1kYzJwYQARABCAAACqADibcQNjMnBhAAAAFlhqdW1iAAAAR2p1bWRjMm1hABEAEIAAAKoAOJtxA3VybjpjMnBhOjlkMGMzN2YyLWEyZjctNDFlNi05YWNmLWYyYmNiNmQxZTYyNwAAAAOTanVtYgAAAClqdW1kYzJhcwARABCAAACqADibcQNjMnBhLmFzc2VydGlvbnMAAAAAuGp1bWIAAABEanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5pbmdyZWRpZW50LnYzAAAAABhjMnNoi6/PoGIl+PnjVFfRik/zYwAAAGxjYm9yo2lkYzpmb3JtYXRpaW1hZ2UvcG5namluc3RhbmNlSUR4LHhtcDppaWQ6MjYyNTIwNDAtYTE1Mi00MWY1LTkxOWUtNzg3YjY1NThlMjdhbHJlbGF0aW9uc2hpcGhwYXJlbnRPZgAAAeJqdW1iAAAAQWp1bWRjYm9yABEAEIAAAKoAOJtxE2MycGEuYWN0aW9ucy52MgAAAAAYYzJzaGdCNuy6bAvd8qbvFK+MT04AAAGZY2JvcqJnYWN0aW9uc4KiZmFjdGlvbmtjMnBhLm9wZW5lZGpwYXJhbWV0ZXJzoWtpbmdyZWRpZW50c4GiY3VybHgtc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5pbmdyZWRpZW50LnYzZGhhc2hYIBj3wp/WFQzWqqeq9SYsC0ar35TtQmw5fjskRD0jyFWApGZhY3Rpb254HWNvbS5hbnRocm9waWMuY2xhdWRlLnByb3ZpZGVkanBhcmFtZXRlcnOheB9jb20uYW50aHJvcGljLm9yaWdpbi1jb25maWRlbmNlZ3Vua25vd25rZGVzY3JpcHRpb254ZkNsYXVkZSBwcm92aWRlZCB0aGlzIGZpbGUgYXQgdGhlIHJlcXVlc3Qgb2YgYSB1c2VyIGFuZCBtYXkgaGF2ZSBjcmVhdGVkIG9yIG1vZGlmaWVkIHRoZSBmaWxlIGNvbnRlbnRzLm1zb2Z0d2FyZUFnZW50oWRuYW1lZkNsYXVkZXJhbGxBY3Rpb25zSW5jbHVkZWT1AAAAyGp1bWIAAABAanVtZGNib3IAEQAQgAAAqgA4m3ETYzJwYS5oYXNoLmRhdGEAAAAAGGMyc2jozLDnVNX+MocgZSRgsNYrAAAAgGNib3KlY2FsZ2ZzaGEyNTZjcGFkTQAAAAAAAAAAAAAAAABkaGFzaFggwOq46i+OHW3NwjPva1isC1DJSRes8k1lTWjiD7oZRBJkbmFtZW5qdW1iZiBtYW5pZmVzdGpleGNsdXNpb25zgaJlc3RhcnQYIWZsZW5ndGgZFooAAAI+anVtYgAAACdqdW1kYzJjbAARABCAAACqADibcQNjMnBhLmNsYWltLnYyAAAAAg9jYm9ypWNhbGdmc2hhMjU2aXNpZ25hdHVyZXhNc2VsZiNqdW1iZj0vYzJwYS91cm46YzJwYTo5ZDBjMzdmMi1hMmY3LTQxZTYtOWFjZi1mMmJjYjZkMWU2MjcvYzJwYS5zaWduYXR1cmVqaW5zdGFuY2VJRHgseG1wOmlpZDpiMzA4Y2I1Ny0yMDZhLTQ5ZjktODQ3MC1iYzFkZTczZjIxZWZyY3JlYXRlZF9hc3NlcnRpb25zg6JjdXJseC1zZWxmI2p1bWJmPWMycGEuYXNzZXJ0aW9ucy9jMnBhLmluZ3JlZGllbnQudjNkaGFzaFggGPfCn9YVDNaqp6r1JiwLRqvflO1CbDl+OyREPSPIVYCiY3VybHgqc2VsZiNqdW1iZj1jMnBhLmFzc2VydGlvbnMvYzJwYS5hY3Rpb25zLnYyZGhhc2hYIEdTLzlS/rYIdQkSJMYC4gdLeGTFhU8HM2syQHYojXxsomN1cmx4KXNlbGYjanVtYmY9YzJwYS5hc3NlcnRpb25zL2MycGEuaGFzaC5kYXRhZGhhc2hYIOr4kxbqLF1gga/1XsdIP+8GxlS13PYJlheAQRfj3gLJdGNsYWltX2dlbmVyYXRvcl9pbmZvo2RuYW1lb0FudGhyb3BpYyBGaWxlc2d2ZXJzaW9uZTEuMC4wa3NwZWNWZXJzaW9uZTIuNC4wAAAQOGp1bWIAAAAoanVtZGMyY3MAEQAQgAAAqgA4m3EDYzJwYS5zaWduYXR1cmUAAAAQCGNib3LShFkCEqIBJhghWQIKMIICBjCCAY2gAwIBAgIUQOWgCu7COdC+uIP6BkIFPWdVEwAwCgYIKoZIzj0EAwMwSTEXMBUGA1UEChMOQW50aHJvcGljLCBQQkMxLjAsBgNVBAMTJUFudGhyb3BpYyBDb250ZW50IENyZWRlbnRpYWxzIFJvb3QgQ0EwHhcNMjYwODA3MTg0MzU2WhcNMjgwODA2MTk0MzU2WjBEMRcwFQYDVQQKEw5BbnRocm9waWMsIFBCQzEpMCcGA1UEAxMgQW50aHJvcGljIENsYXVkZSBDb250ZW50IFNpZ25pbmcwWTATBgcqhkjOPQIBBggqhkjOPQMBBwNCAASYegpry1AYBRTVNL1CpTlbROnY3dey+UrsF9C3phYrATN3ZHf93Mo8RQN0KOUuOn19P4oWNFWe5n2/She9N7eTo1gwVjAOBgNVHQ8BAf8EBAMCB4AwFQYDVR0lBA4wDAYKKwYBBAGD6F4CATAMBgNVHRMBAf8EAjAAMB8GA1UdIwQYMBaAFM5R4gSBTmRbI/jjxM+aPpzB11zCMAoGCCqGSM49BAMDA2cAMGQCMDFzHRSeAXrSy1WOzkbhPZ6Km2wGTmZ/2gK18k8BQGXyqz88Rdrz6CTX9flAnYNVxgIwcF9c3fVhqmJKpi+UhasNUMko69cyX6STPfta3Q8EjyzDjzoyrol46FP6VFHhvUcJoWNwYWRZDZ4AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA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" alt="Alivic Financial Investments logo" width="40" height="40"></span>
+      <span><small>Private investor information</small><h1>Alivic Financial Investments</h1></span>
+    </div>
+    <p class="hero lede" style="margin:0">A Nairobi-based trading company pooling capital into managed gold accounts, with a share of the profit paid to every investor &mdash; and 80% of the company's own share directed toward realising Alindura Emergency Hospitals.</p>
+    <div class="pill-note">
       <span>&#128274;</span>
-      <span>Shared only with <b>people personally invited</b> &mdash; not a public offer.</span>
+      <span>Shared only with people personally invited &mdash; not a public offer.</span>
     </div>
   </div>
 </header>
@@ -93,89 +98,101 @@
 <main class="wrap">
 
   <section id="live">
-    <div class="kicker">01 &middot; Current totals</div>
-    <h2>Where the fund stands today</h2>
-    <p class="lead">Aggregate figures only &mdash; no investor names, logins or individual balances are shown here.</p>
+    <div class="panel">
+      <div class="kicker">01 &middot; Current totals</div>
+      <h2>Where the fund stands today</h2>
+      <p class="lead">Aggregate figures only &mdash; no investor names, logins or individual balances are shown here.</p>
 
-    <div class="block-title">Demo accounts (simulated &mdash; not real money)</div>
-    <div class="stats">
-      <div class="stat"><span class="fig">{{DEMO_BALANCE}}</span><span class="lbl">Total balance</span></div>
-      <div class="stat"><span class="fig">{{DEMO_RETURN}}</span><span class="lbl">Cumulative return</span></div>
-      <div class="stat"><span class="fig">{{DEMO_DD}}</span><span class="lbl">Max drawdown</span></div>
-      <div class="stat"><span class="fig">{{DEMO_ACCOUNTS}}</span><span class="lbl">Accounts</span></div>
-    </div>
-
-    <div style="{{LIVE_BLOCK_STYLE}}">
-      <div class="block-title">Live accounts (real money)</div>
+      <div class="block-title">Demo accounts (simulated &mdash; not real money)</div>
       <div class="stats">
-        <div class="stat"><span class="fig">{{LIVE_BALANCE}}</span><span class="lbl">Total balance</span></div>
-        <div class="stat"><span class="fig">{{LIVE_RETURN}}</span><span class="lbl">Cumulative return</span></div>
-        <div class="stat"><span class="fig">{{LIVE_DD}}</span><span class="lbl">Max drawdown</span></div>
-        <div class="stat"><span class="fig">{{LIVE_ACCOUNTS}}</span><span class="lbl">Accounts</span></div>
+        <div class="stat"><span class="kpi">{{DEMO_BALANCE}}</span><span class="lab">Total balance</span></div>
+        <div class="stat"><span class="kpi">{{DEMO_RETURN}}</span><span class="lab">Cumulative return</span></div>
+        <div class="stat"><span class="kpi">{{DEMO_DD}}</span><span class="lab">Max drawdown</span></div>
+        <div class="stat"><span class="kpi">{{DEMO_ACCOUNTS}}</span><span class="lab">Accounts</span></div>
       </div>
-    </div>
 
-    <div class="asof">As of {{AS_OF}}. Refreshed automatically from the live trading sheet.</div>
+      <div style="{{LIVE_BLOCK_STYLE}}">
+        <div class="block-title">Live accounts (real money)</div>
+        <div class="stats">
+          <div class="stat"><span class="kpi">{{LIVE_BALANCE}}</span><span class="lab">Total balance</span></div>
+          <div class="stat"><span class="kpi">{{LIVE_RETURN}}</span><span class="lab">Cumulative return</span></div>
+          <div class="stat"><span class="kpi">{{LIVE_DD}}</span><span class="lab">Max drawdown</span></div>
+          <div class="stat"><span class="kpi">{{LIVE_ACCOUNTS}}</span><span class="lab">Accounts</span></div>
+        </div>
+      </div>
+
+      <div class="asof">As of {{AS_OF}}. Refreshed automatically from the live trading sheet.</div>
+    </div>
   </section>
 
   <section id="about">
-    <div class="kicker">02 &middot; What Alivic is</div>
-    <h2>Trading managed in-house, reported in the open</h2>
-    <p class="lead">Alivic runs the trading, carries the operational work, and gives every investor a private dashboard to watch their own capital, daily results, and payout history.</p>
-    <p>Gold (XAUUSD) is traded using automated strategies developed and refined internally &mdash; a zone-recovery system for ranging conditions, and a weekend-gap / news straddle for scheduled volatility &mdash; across Pepperstone, Exness and an FTMO evaluation account.</p>
+    <div class="panel">
+      <div class="kicker">02 &middot; What Alivic is</div>
+      <h2>Trading managed in-house, reported in the open</h2>
+      <p class="lead">Alivic runs the trading, carries the operational work, and gives every investor a private dashboard to watch their own capital, daily results, and payout history.</p>
+      <p>Gold (XAUUSD) is traded using automated strategies developed and refined internally &mdash; a zone-recovery system for ranging conditions, and a weekend-gap / news straddle for scheduled volatility &mdash; across Pepperstone, Exness and an FTMO evaluation account.</p>
+    </div>
   </section>
 
   <section id="terms">
-    <div class="kicker">03 &middot; Terms</div>
-    <h2>How the profit is shared</h2>
-    <table>
-      <tr><th>Profit split</th><td class="fig">60% investors &middot; 40% company</td></tr>
-      <tr><th>Payout frequency</th><td class="fig">Quarterly</td></tr>
-      <tr><th>Retained profit</th><td>Investors may reinvest some or all of their share to compound capital, instead of taking cash.</td></tr>
-      <tr><th>Minimum contribution</th><td class="fig">USD 10,000</td></tr>
-      <tr><th>Capital protection</th><td>Not guaranteed. Trading carries risk of loss &mdash; see notices below.</td></tr>
-      <tr><th>Company share, re-invested</th><td>80% of Alivic's own 40% share is directed toward funding the realisation of Alindura Emergency Hospitals. This comes out of the company's share only &mdash; it does not reduce the 60% paid to investors.</td></tr>
-    </table>
+    <div class="panel">
+      <div class="kicker">03 &middot; Terms</div>
+      <h2>How the profit is shared</h2>
+      <table>
+        <tr><th>Profit split</th><td class="fig">60% investors &middot; 40% company</td></tr>
+        <tr><th>Payout frequency</th><td class="fig">Quarterly</td></tr>
+        <tr><th>Retained profit</th><td>Investors may reinvest some or all of their share to compound capital, instead of taking cash.</td></tr>
+        <tr><th>Minimum contribution</th><td class="fig">USD 10,000</td></tr>
+        <tr><th>Capital protection</th><td>Not guaranteed. Trading carries risk of loss &mdash; see notices below.</td></tr>
+        <tr><th>Company share, re-invested</th><td>80% of Alivic's own 40% share is directed toward funding the realisation of Alindura Emergency Hospitals. This comes out of the company's share only &mdash; it does not reduce the 60% paid to investors. <a href="https://alinduraaluda-dot.github.io/alindura-website" target="_blank" rel="noopener">Visit the Alindura Emergency Hospitals website &rarr;</a></td></tr>
+      </table>
+    </div>
   </section>
 
   <section id="join">
-    <div class="kicker">04 &middot; How to join</div>
-    <h2>Four steps, nothing moves without a signature</h2>
-    <ol class="steps">
-      <li><span class="n">1</span><div><div class="t">Review the agreement</div><div class="d">A written contract sets out every term above, signed before any capital moves.</div></div></li>
-      <li><span class="n">2</span><div><div class="t">Receive dashboard access</div><div class="d">A private view of your own capital, daily results, and payout history.</div></div></li>
-      <li><span class="n">3</span><div><div class="t">Contribute capital</div><div class="d">By bank transfer or M-Pesa, recorded against your name on the day it lands.</div></div></li>
-      <li><span class="n">4</span><div><div class="t">Track and get paid</div><div class="d">Watch your position any time; receive a statement and payout every quarter, or choose to reinvest.</div></div></li>
-    </ol>
-    <p style="margin-top:1.4rem">
-      <a class="signup-btn" href="https://script.google.com/macros/s/AKfycbxT6UY0DXHw0WchWlfIg6ZJLixwfZGSad1S6YeF_gnT5cJQbjB94Rj3por7OBZQBxd4Dw/exec?app=1" target="_blank" rel="noopener">Open the Alivic investor app &rarr;</a>
-    </p>
+    <div class="panel">
+      <div class="kicker">04 &middot; How to join</div>
+      <h2>Four steps, nothing moves without a signature</h2>
+      <ol class="steps">
+        <li><span class="n">1</span><div><div class="t">Review the agreement</div><div class="d">A written contract sets out every term above, signed before any capital moves.</div></div></li>
+        <li><span class="n">2</span><div><div class="t">Receive dashboard access</div><div class="d">A private view of your own capital, daily results, and payout history.</div></div></li>
+        <li><span class="n">3</span><div><div class="t">Contribute capital</div><div class="d">By bank transfer or M-Pesa, recorded against your name on the day it lands.</div></div></li>
+        <li><span class="n">4</span><div><div class="t">Track and get paid</div><div class="d">Watch your position any time; receive a statement and payout every quarter, or choose to reinvest.</div></div></li>
+      </ol>
+      <p style="margin-top:1.3rem">
+        <a class="btn" href="https://script.google.com/macros/s/AKfycbxT6UY0DXHw0WchWlfIg6ZJLixwfZGSad1S6YeF_gnT5cJQbjB94Rj3por7OBZQBxd4Dw/exec?app=1" target="_blank" rel="noopener">Open the Alivic investor app &rarr;</a>
+      </p>
+    </div>
   </section>
 
   <section id="notices">
-    <div class="kicker">05 &middot; Important notices</div>
-    <h2>Read before you decide</h2>
-    <div class="notices">
-      <ul>
-        <li><b>Demo vs live.</b> Figures from accounts still on demo are simulated and are not real money until an account is funded live.</li>
-        <li><b>Risk.</b> Trading gold carries risk of loss. Past results, demo or live, do not guarantee future performance.</li>
-        <li><b>Not a public offer.</b> This page is shared only with people the company knows directly and is not a solicitation to the general public.</li>
-        <li><b>Regulatory status.</b> Alivic is not currently licensed by Kenya's Capital Markets Authority as a fund manager. The company is reviewing, with legal advice, whether and when that licensing is required as it grows.</li>
-      </ul>
+    <div class="panel">
+      <div class="kicker">05 &middot; Important notices</div>
+      <h2>Read before you decide</h2>
+      <div class="notice">
+        <ul>
+          <li><b>Demo vs live.</b> Figures from accounts still on demo are simulated and are not real money until an account is funded live.</li>
+          <li><b>Risk.</b> Trading gold carries risk of loss. Past results, demo or live, do not guarantee future performance.</li>
+          <li><b>Not a public offer.</b> This page is shared only with people the company knows directly and is not a solicitation to the general public.</li>
+          <li><b>Regulatory status.</b> Alivic is not currently licensed by Kenya's Capital Markets Authority as a fund manager. The company is reviewing, with legal advice, whether and when that licensing is required as it grows.</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <section id="contact">
-    <div class="kicker">06 &middot; Contact</div>
-    <h2>Talk to Victor before deciding anything</h2>
-    <p class="lead">Every figure on this page can be walked through on a call, against the live dashboard.</p>
-    <div class="contact">
-      <div class="contact-item"><span class="l">Phone / WhatsApp</span><span class="v">+254 705 435 567</span></div>
-      <div class="contact-item"><span class="l">Email</span><span class="v">victoraludah@gmail.com</span></div>
+    <div class="panel">
+      <div class="kicker">06 &middot; Contact</div>
+      <h2>Talk to Victor before deciding anything</h2>
+      <p class="lead">Every figure on this page can be walked through on a call, against the live dashboard.</p>
+      <div class="contact">
+        <div class="contact-item"><span class="l">Phone / WhatsApp</span><span class="v">+254 705 435 567</span></div>
+        <div class="contact-item"><span class="l">Email</span><span class="v">victoraludah@gmail.com</span></div>
+      </div>
+      <p style="margin-top:1.3rem">
+        <a class="btn" href="https://script.google.com/macros/s/AKfycbxT6UY0DXHw0WchWlfIg6ZJLixwfZGSad1S6YeF_gnT5cJQbjB94Rj3por7OBZQBxd4Dw/exec?app=1" target="_blank" rel="noopener">Open the Alivic investor app &rarr;</a>
+      </p>
     </div>
-    <p style="margin-top:1.4rem">
-      <a class="signup-btn" href="https://script.google.com/macros/s/AKfycbxT6UY0DXHw0WchWlfIg6ZJLixwfZGSad1S6YeF_gnT5cJQbjB94Rj3por7OBZQBxd4Dw/exec?app=1" target="_blank" rel="noopener">Open the Alivic investor app &rarr;</a>
-    </p>
   </section>
 
 </main>
